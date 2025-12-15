@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Skin Image</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Instructions box */
+        .instructions {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* Image preview */
+        #preview {
+            display: none;
+            margin: 15px auto;
+            max-width: 220px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        /* Loader overlay */
+        .loader-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #ccc;
+            border-top: 6px solid #00c853;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">🩺 AI-Based Skin Cancer Detection</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<!-- ================= LOADER ================= -->
+<div class="loader-overlay" id="loader">
+    <div class="spinner"></div>
+    <p>Analyzing image, please wait...</p>
+</div>
+
+<!-- ================= UPLOAD SECTION ================= -->
+<section class="upload-section" style="display:block; margin-top:80px;">
+    
+    <h2>Upload Skin Image</h2>
+
+    <!-- Instructions -->
+    <ul class="instructions">
+        <li>Upload a clear skin image in <strong>JPG or PNG</strong> format.</li>
+        <li>Select one machine learning model.</li>
+        <li>Click <strong>Analyze Image</strong> to start prediction.</li>
+    </ul>
+
+    <!-- Upload Form -->
+    <form action="{{ url_for('predict') }}" 
+          method="POST" 
+          enctype="multipart/form-data"
+          onsubmit="showLoader()">
+
+        <input type="file" name="image" accept="image/*" required onchange="previewImage(event)">
+
+        <!-- Image Preview -->
+        <img id="preview" alt="Image Preview">
+
+        <select name="model" required>
+            <option value="">Select ML Model</option>
+            <option value="Random Forest">Random Forest</option>
+            <option value="SVM">SVM</option>
+            <option value="Decision Tree">Decision Tree</option>
+            <option value="XGBoost">XGBoost</option>
+        </select>
+
+        <button type="submit">Analyze Image</button>
+    </form>
+
+</section>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    function previewImage(event) {
+        const preview = document.getElementById("preview");
+        const file = event.target.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    }
+
+    function showLoader() {
+        document.getElementById("loader").style.display = "flex";
+    }
+</script>
+
+</body>
+</html>

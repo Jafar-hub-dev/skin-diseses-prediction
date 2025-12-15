@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Skin Cancer Prediction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div style="text-align:center; padding:10px; color:white;">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endwith %}
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">🩺 AI-Based Skin Cancer Detection</div>
+    <nav>
+        <a href="#">FAQ</a>
+        <a href="#">Diseases Dictionary</a>
+        <a href="#" onclick="openRegister()">Register</a>
+        <a href="#" onclick="openLogin()">Log In</a>
+    </nav>
+</header>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeRegister()">&times;</span>
+        <h2>Register</h2>
+
+        <form action="/register" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="mobile" placeholder="Mobile Number" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">&times;</span>
+        <h2>Login</h2>
+
+        <form action="/login" method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function openRegister() {
+    document.getElementById("registerModal").style.display = "flex";
+}
+function closeRegister() {
+    document.getElementById("registerModal").style.display = "none";
+}
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+</script>
+
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>AI-Powered Skin Diagnosis</h1>
+
+        <div class="step"><span>STEP 1</span> Capture Your Skin Image </div>
+        <div class="step"><span>STEP 2</span> AI-Powered Instant Analysis </div>
+        <div class="step"><span>STEP 3</span> Personalized PDF Medical Report </div>
+        <div class="step"><span>STEP 4</span> AI Consultant Explanation</div>
+        <div class="step"><span>STEP 5</span>Secure Patient History </div>
+        <div class="step"><span>STEP 6</span>Download & Share Report</div>
+
+        <a href="/upload">
+    <button class="cta-btn">Get Your Results Instantly</button>
+</a>
+
+    </div>
+
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='images/sckin-cancer-girl.jpeg') }}" alt="Skin Scan">
+
+    </div>
+</section>
+
+<!-- Upload Section -->
+<section class="upload-section" id="uploadBox">
+    <h2>Upload Skin Image</h2>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+
+        <select name="model">
+            <option>Random Forest</option>
+            <option>SVM</option>
+            <option>Decision Tree</option>
+            <option>XGBoost</option>
+        </select>
+
+        <button type="submit">Analyze Image</button>
+    </form>
+</section>
+
+<footer>
+    *The scan result is not a diagnosis. Consult a dermatologist for medical advice.
+</footer>
+
+<section class="ai-analysis">
+    <h2>How Does Artificial Intelligence Analyze Skin Images?</h2>
+
+    <div class="ai-cards">
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-brain"></i>
+            <h3>Machine Learning–Based Analysis</h3>
+            <p>
+                AI-Based Skin Cancer Detection system uses advanced machine learning algorithms that analyze patterns from medical skin images, similar to how dermatologists learn from clinical experience.
+            </p>
+        </div>
+
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-database"></i>
+            <h3>Trained on Medical Image Data</h3>
+            <p>
+                The machine learning models are trained on 25,000 dermatologist-verified dermoscopic skin images to ensure reliable and accurate predictions.
+            </p>
+        </div>
+
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <h3>Beyond the ABCDE Rule</h3>
+            <p>
+                Unlike traditional rule-based analysis, the AI-based system evaluates multiple image features such as color, texture, and shape.
+                This allows a more accurate and comprehensive assessment of skin lesions.
+            </p>
+        </div>
+
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-user-doctor"></i>
+            <h3>Model Evaluation and Improvement</h3>
+            <p>
+                The model’s performance is improved through testing, evaluation, and refinement using dermatologist-verified datasets and expert-labeled data.
+            </p>
+        </div>
+
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-shield-virus"></i>
+            <h3>What the AI Can Detect</h3>
+            <p>
+                The AI assists in detecting benign and malignant tumors, skin cancer risks,
+                HPV signs, and classifying different types of acne.
+            </p>
+        </div>
+
+        <div class="ai-card fade-up">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <h3>Medical Disclaimer</h3>
+            <p>
+                This AI system supports early screening and awareness and does not replace
+                professional medical diagnosis by a dermatologist.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <!-- Footer Links -->
+        <div class="footer-links">
+            <a href="#">FAQ</a>
+            <a href="#">Diseases Dictionary</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+
+        <!-- Disclaimer Text -->
+        <p class="footer-text">
+            AI-Based Skin Cancer Detection is not intended to perform diagnosis, but rather
+            to provide users the ability to image, track, and monitor areas of skin concern.
+        </p>
+
+        <!-- Contact -->
+        <p class="footer-contact">
+            If you have any questions about our AI system, contact us via email:
+            <span>alamjafar1423@gmail.com</span>
+        </p>
+
+        <!-- Bottom Row -->
+        <div class="footer-bottom">
+            <p>
+                AI-Based Skin Cancer Detection |  © 2025
+            </p>
+
+            <!-- Social Icons -->
+            <div class="footer-social">
+                <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/feed/?trk=guest_homepage-basic_google-one-tap-submit"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://x.com/"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://www.instagram.com/accounts/onetap/"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://web.telegram.org/"><i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    function showUpload() {
+        document.getElementById("uploadBox").style.display = "block";
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
